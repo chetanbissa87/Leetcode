@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1120">
+  <meta name="description" content="A focused, interactive workspace for learning LeetCode problem-solving patterns.">
+  <title>Pattern Lab — LeetCode Learning Studio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="catalogue.js" defer></script>
+  <script src="lessons.js" defer></script>
+  <script src="array-hashing-traces.js" defer></script>
+  <script src="two-pointer-lessons.js" defer></script>
+  <script src="two-pointer-traces.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-button mobile-menu" id="mobileMenu" type="button" aria-label="Open problem navigation" aria-expanded="false">
+      <span class="menu-glyph" aria-hidden="true"></span>
+    </button>
+    <button class="icon-button desktop-menu" id="sidebarToggle" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">
+      <span class="menu-glyph" aria-hidden="true"></span>
+    </button>
+    <a class="brand" href="#" aria-label="Pattern Lab home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span><strong>pattern<span class="brand-accent">lab</span></strong><small>LEETCODE LEARNING STUDIO</small></span>
+    </a>
+    <div class="topbar-spacer"></div>
+    <div class="header-progress">
+      <span class="header-progress-label"><span id="headerSolved">0</span><span class="muted"> / </span><span id="headerTotal">147</span><span class="muted"> solved</span></span>
+      <span class="progress-track"><span class="progress-fill" id="headerProgress"></span></span>
+    </div>
+    <button class="icon-button reset-progress" id="resetProgress" type="button" title="Reset saved progress" aria-label="Reset saved progress">
+      <span aria-hidden="true">↺</span>
+    </button>
+  </header>
+
+  <div class="app-error" id="appError" role="alert" hidden></div>
+  <div class="app-shell">
+    <div class="drawer-scrim" id="drawerScrim"></div>
+    <aside class="sidebar" id="sidebar" aria-label="Problem navigation">
+      <div class="sidebar-summary">
+        <div class="summary-row"><span class="eyebrow">YOUR PROGRESS</span><span class="summary-number"><b id="sidebarSolved">0</b><span>/</span><span id="sidebarTotal">147</span></span></div>
+        <div class="progress-track large"><span class="progress-fill" id="sidebarProgress"></span></div>
+        <div class="summary-caption"><span id="progressCaption">A fresh start. Pick a problem to begin.</span><span id="progressPercent">0%</span></div>
+      </div>
+
+      <div class="filter-panel">
+        <label class="search-wrap" for="searchInput">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search problems..." autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+        <div class="filter-heading"><span>DIFFICULTY</span><button class="text-button" id="clearFilters" type="button">Clear all</button></div>
+        <div class="difficulty-filters" role="group" aria-label="Filter by difficulty">
+          <button class="filter-chip selected" data-difficulty="All" type="button" aria-pressed="true">All <span id="countAll">147</span></button>
+          <button class="filter-chip" data-difficulty="Easy" type="button" aria-pressed="false"><i class="difficulty-dot easy"></i>Easy</button>
+          <button class="filter-chip" data-difficulty="Medium" type="button" aria-pressed="false"><i class="difficulty-dot medium"></i>Medium</button>
+          <button class="filter-chip" data-difficulty="Hard" type="button" aria-pressed="false"><i class="difficulty-dot hard"></i>Hard</button>
+        </div>
+        <label class="company-select-label" for="companyFilter">COMPANY</label>
+        <select id="companyFilter" class="company-select">
+          <option value="">All companies</option>
+        </select>
+        <p class="match-count"><span id="matchCount">147</span> problems match</p>
+      </div>
+
+      <div class="pattern-controls">
+        <span>PATTERNS</span>
+        <div>
+          <button class="text-button" id="expandAllPatterns" type="button">Expand all</button>
+          <button class="text-button" id="collapseAllPatterns" type="button">Collapse all</button>
+        </div>
+      </div>
+      <nav class="pattern-list" id="patternList" aria-label="Problem patterns"></nav>
+      <div class="sidebar-footer">
+        <span class="catalogue-status"><i aria-hidden="true"></i><span id="catalogueStatus">Catalogue ready</span></span>
+        <span class="footer-count" id="patternCount">17 patterns</span>
+      </div>
+    </aside>
+
+    <main class="main-content" id="mainContent">
+      <div class="main-inner">
+        <div class="breadcrumb"><span>LEARNING PATH</span><span class="crumb-separator">/</span><span id="breadcrumbPattern">Arrays &amp; Hashing</span><span class="crumb-separator">/</span><span id="breadcrumbProblem">Two Sum</span></div>
+        <section class="problem-heading">
+          <div class="heading-copy">
+            <div class="problem-kicker"><span class="problem-id" id="problemId">#1</span><span class="kicker-separator">·</span><span id="patternLabel">Arrays &amp; Hashing</span></div>
+            <h1 id="problemTitle">Two Sum</h1>
+            <div class="problem-meta">
+              <span class="difficulty-badge easy" id="difficultyBadge"><i></i>Easy</span>
+              <span class="meta-divider"></span>
+              <span class="company-tags" id="companyTags"></span>
+              <a class="leetcode-link" id="leetcodeLink" href="https://leetcode.com/problems/two-sum/description/" target="_blank" rel="noopener noreferrer">View on LeetCode <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="heading-actions">
+            <button class="solve-button" id="solveButton" type="button" aria-pressed="false"><span class="solve-check" aria-hidden="true">✓</span><span id="solveLabel">Mark solved</span></button>
+            <div class="problem-nav">
+              <button class="icon-button nav-button" id="previousProblem" type="button" aria-label="Previous problem" title="Previous problem">←</button>
+              <button class="icon-button nav-button" id="nextProblem" type="button" aria-label="Next problem" title="Next problem">→</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="tabbar" role="tablist" aria-label="Problem workspace">
+          <button class="tab active" id="tab-problem" role="tab" aria-selected="true" aria-controls="panel-problem" data-tab="problem" type="button"><span class="tab-icon">▤</span>Problem</button>
+          <button class="tab" id="tab-approach" role="tab" aria-selected="false" aria-controls="panel-approach" data-tab="approach" type="button"><span class="tab-icon">◇</span>Approach</button>
+          <button class="tab" id="tab-code" role="tab" aria-selected="false" aria-controls="panel-code" data-tab="code" type="button"><span class="tab-icon">{ }</span>Code</button>
+          <button class="tab" id="tab-visualizer" role="tab" aria-selected="false" aria-controls="panel-visualizer" data-tab="visualizer" type="button"><span class="tab-icon">▥</span>Visualizer</button>
+        </div>
+
+        <section class="tab-panel active" id="panel-problem" role="tabpanel" aria-labelledby="tab-problem">
+          <div id="verifiedProblem" class="lesson-layout">
+            <article class="content-card problem-statement">
+              <div class="section-title"><span class="section-icon cyan">01</span><div><h2>Problem statement</h2><p>Understand what the input is asking for.</p></div><span class="verified-pill"><i></i>VERIFIED</span></div>
+              <p class="statement-text">Find two different positions in <code>nums</code> whose values add up to <code>target</code>, then return those positions.</p>
+              <p class="statement-text">The input guarantees exactly one valid pair. A position cannot be used twice, and either order is acceptable.</p>
+              <div class="examples">
+                <h3>Examples</h3>
+                <div class="example-card"><div class="example-label">EXAMPLE 1</div><div class="example-lines"><span><b>Input</b><code>nums = [2,7,11,15], target = 9</code></span><span><b>Output</b><code>[0,1]</code></span><span><b>Why</b><em>nums[0] + nums[1] = 2 + 7 = 9</em></span></div></div>
+                <div class="example-card"><div class="example-label">EXAMPLE 2</div><div class="example-lines"><span><b>Input</b><code>nums = [3,2,4], target = 6</code></span><span><b>Output</b><code>[1,2]</code></span><span><b>Why</b><em>nums[1] + nums[2] = 2 + 4 = 6</em></span></div></div>
+                <div class="example-card"><div class="example-label">EXAMPLE 3</div><div class="example-lines"><span><b>Input</b><code>nums = [3,3], target = 6</code></span><span><b>Output</b><code>[0,1]</code></span><span><b>Why</b><em>Use the two distinct indices, even though their values match.</em></span></div></div>
+              </div>
+            </article>
+            <aside class="content-card side-facts">
+              <div class="section-title compact"><span class="section-icon violet">02</span><div><h2>Constraints</h2><p>What the input guarantees.</p></div></div>
+              <ul class="constraint-list"><li><code>2 ≤ nums.length ≤ 10<sup>4</sup></code></li><li><code>−10<sup>9</sup> ≤ nums[i] ≤ 10<sup>9</sup></code></li><li><code>−10<sup>9</sup> ≤ target ≤ 10<sup>9</sup></code></li><li>Only one valid answer exists.</li></ul>
+              <div class="fact-divider"></div>
+              <div class="section-title compact"><span class="section-icon amber">03</span><div><h2>Key observation</h2><p>The search can happen as we scan.</p></div></div>
+              <p class="fact-copy">For each value <code>x</code>, its partner must be <code>target − x</code>. Remember values already seen so each partner lookup is constant time.</p>
+              <div class="pattern-callout"><span class="callout-glyph">↗</span><span><b>Pattern signal</b><small>Find a complement in a collection</small></span></div>
+            </aside>
+          </div>
+          <div class="incomplete-card" id="incompleteProblem" hidden></div>
+          <div class="content-source" id="contentSource">Problem statement verified against LeetCode · <span id="sourceDate">December 2026</span></div>
+        </section>
+
+        <section class="tab-panel" id="panel-approach" role="tabpanel" aria-labelledby="tab-approach" hidden>
+          <div id="verifiedApproach" class="approach-layout">
+            <article class="content-card">
+              <div class="section-title"><span class="section-icon cyan">01</span><div><h2>Understand the problem</h2><p>Return two different positions whose values sum to the target.</p></div><span class="verified-pill"><i></i>VERIFIED</span></div>
+              <div class="lesson-step"><span class="step-index">A</span><div><h3>Brute force · check every pair</h3><p>Try each pair of indices <code>i &lt; j</code> and test whether <code>nums[i] + nums[j] == target</code>. It is direct, but revisits many possible pairs.</p><div class="complexity-row"><span>TIME <b>O(n²)</b></span><span>EXTRA SPACE <b>O(1)</b></span></div></div></div>
+              <div class="lesson-step"><span class="step-index">B</span><div><h3>Optimize · store what you have seen</h3><p>Scan left to right. At index <code>i</code>, look for <code>target − nums[i]</code> in a hash map of earlier values. If found, those two indices are the answer; otherwise store the current value and index.</p><div class="complexity-row"><span>TIME <b>O(n)</b> average</span><span>EXTRA SPACE <b>O(n)</b></span></div></div></div>
+              <div class="lesson-step"><span class="step-index">C</span><div><h3>Why it works</h3><p>Before processing index <code>i</code>, the map contains exactly the values at earlier indices. So a match can never reuse the same array element. The problem guarantees a unique answer.</p></div></div>
+            </article>
+            <aside class="content-card approach-aside">
+              <div class="section-title compact"><span class="section-icon amber">!</span><div><h2>Common mistakes</h2><p>Small details that matter.</p></div></div>
+              <ul class="mistakes-list"><li><b>Check before inserting.</b><span>Prevents an element from pairing with itself.</span></li><li><b>Store index, not just value.</b><span>The required output is a pair of positions.</span></li><li><b>Handle repeated values.</b><span>For <code>[3,3]</code>, the second 3 finds the first.</span></li><li><b>Do not assume sorted input.</b><span>The problem allows values in any order.</span></li></ul>
+              <div class="learning-nudge"><span aria-hidden="true">✦</span><span><b>Try it yourself</b><small>Step through the hash map trace in Visualizer.</small></span><button class="text-button" type="button" data-open-tab="visualizer">Open trace →</button></div>
+            </aside>
+          </div>
+          <div class="incomplete-card" id="incompleteApproach" hidden></div>
+        </section>
+
+        <section class="tab-panel" id="panel-code" role="tabpanel" aria-labelledby="tab-code" hidden>
+          <div class="code-intro" id="codeIntro"><div><h2>Optimized solution</h2><p>Problem-specific implementation.</p></div><span class="verified-pill"><i></i>REVIEWED · 3 LANGUAGES</span></div>
+          <div class="content-card code-card" id="verifiedCode">
+            <div class="code-toolbar"><div class="language-tabs" role="tablist" aria-label="Programming language"><button class="language-tab active" data-language="java" type="button" role="tab" aria-selected="true">Java</button><button class="language-tab" data-language="python" type="button" role="tab" aria-selected="false">Python</button><button class="language-tab" data-language="typescript" type="button" role="tab" aria-selected="false">TypeScript</button></div><button class="copy-button" id="copyCode" type="button"><span aria-hidden="true">▢</span> Copy code</button></div>
+            <pre class="code-block"><code id="codeContent"></code></pre>
+            <div class="code-footnote"><span id="codeFootnote"><i class="code-dot"></i>Problem-specific solution</span><span id="codeComplexity">Time and space depend on the problem.</span></div>
+          </div>
+          <div class="incomplete-card" id="incompleteCode" hidden></div>
+        </section>
+
+        <section class="tab-panel" id="panel-visualizer" role="tabpanel" aria-labelledby="tab-visualizer" hidden>
+          <div class="visualizer-header" id="visualizerHeader"><div><div class="visualizer-eyebrow"><span class="live-dot"></span>INTERACTIVE TRACE</div><h2 id="visualizerTitle">Problem trace</h2><p id="visualizerDescription">Edit the input and step through the selected algorithm.</p></div><span class="verified-pill"><i></i>PROBLEM-SPECIFIC</span></div>
+          <div class="visualizer-grid" id="visualizerGrid">
+            <div class="content-card visualizer-controls">
+              <div class="input-header"><label for="customInput">INPUT <span>JSON</span></label><button class="text-button" id="restoreInput" type="button">Restore example</button></div>
+              <textarea id="customInput" spellcheck="false" aria-describedby="inputHelp">{"nums":[2,7,11,15],"target":9}</textarea>
+              <div class="input-help" id="inputHelp">Provide input for the selected problem.</div>
+              <button class="primary-button" id="runInput" type="button"><span>▶</span> Run this input</button>
+              <p class="input-error" id="inputError" role="alert" hidden></p>
+              <div class="control-divider"></div>
+              <div class="step-counter"><span>TRACE PROGRESS</span><b id="stepCounter">STEP 0 <small>/ 0</small></b></div>
+              <div class="step-progress"><span id="stepProgress"></span></div>
+              <div class="playback-controls">
+                <button class="icon-button playback-button" id="resetTrace" type="button" aria-label="Reset trace" title="Reset trace">↺</button>
+                <button class="icon-button playback-button" id="previousStep" type="button" aria-label="Previous step" title="Previous step">‹</button>
+                <button class="play-button" id="playTrace" type="button" aria-label="Play trace"><span id="playIcon">▶</span></button>
+                <button class="icon-button playback-button" id="nextStep" type="button" aria-label="Next step" title="Next step">›</button>
+                <label class="speed-control">SPEED<select id="playbackSpeed" aria-label="Playback speed"><option value="1200">0.5×</option><option value="800" selected>1×</option><option value="400">2×</option></select></label>
+              </div>
+            </div>
+            <div class="content-card trace-view">
+              <div class="trace-topline"><span id="traceTopTitle">ARRAY SCAN</span><span class="trace-legend"><i></i>Current <i class="legend-seen"></i>Algorithm state</span></div>
+              <div class="array-visual" id="arrayVisual" aria-live="polite"></div>
+              <div class="trace-explanation"><span class="explanation-mark">✦</span><p id="stepExplanation">Ready. Run the input to generate a deterministic trace.</p></div>
+              <div class="trace-bottom">
+                <div class="map-panel"><div class="map-heading"><span id="mapTitle">SEEN VALUES</span><span class="map-count" id="mapCount">0</span></div><div class="map-entries" id="mapEntries"><span class="map-empty">No values stored yet</span></div></div>
+                <div class="result-panel"><div class="map-heading"><span>RESULT</span><span class="result-status" id="resultStatus">PENDING</span></div><div class="result-value" id="resultValue">—</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="visualizer-note" id="visualizerNote"><span>ⓘ</span><p id="visualizerNoteText">Trace steps are generated from the selected problem’s algorithm and input.</p></div>
+          <div class="incomplete-card" id="incompleteVisualizer" hidden></div>
+        </section>
+
+        <footer class="workspace-footer"><span>Built for deliberate practice.</span><span>Catalogue source: supplied CSV <i>·</i> Lesson content is tracked per problem.</span></footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
